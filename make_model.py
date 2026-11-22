@@ -23,7 +23,13 @@ from srgb import linear_to_srgb, to_u8
 def box(cx, cz, half_x, y0, y1, half_z=None):
     """Axis-aligned box, centre (cx,*,cz), horizontal half-size (half_x, half_z),
     vertical span y0..y1. Returns (8 positions, 12 triangles (as local idx),
-    per-face-vertex uvs). CCW-front (outward-facing)."""
+    per-face-vertex uvs). CCW-front (outward-facing).
+    
+    Winding and outward normals:
+      Setiap sisi kubus tersusun atas 2 segitiga dengan winding Counter-Clockwise (CCW)
+      dilihat dari arah luar objek. Normal segitiga dihitung dengan perkalian silang
+      (v1 - v0) x (v2 - v0) yang mengarah menjauhi titik pusat kubus (centroid).
+    """
     if half_z is None:
         half_z = half_x
     x0, x1 = cx - half_x, cx + half_x
@@ -43,7 +49,7 @@ def box(cx, cz, half_x, y0, y1, half_z=None):
         (3, 4, 0), (3, 7, 4),        # -x left
         (1, 6, 2), (1, 5, 6),        # +x right
     ]
-    # simple planar UVs: project each vertex onto x-y, scaled into [0,1] per box
+    # Proyeksi UV planar: setiap koordinat vertex diproyeksikan ke bidang lokal [0, 1] per box
     uv = np.c_[(P[:, 0] - x0) / max(2 * half_x, 1e-6),
                (P[:, 1] - y0) / max(y1 - y0, 1e-6)]
     face_uv = [(a, b, c) for (a, b, c) in faces]
