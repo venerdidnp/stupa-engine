@@ -42,11 +42,15 @@ def compute_laplacian_energy(img_rgb):
 
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    obj_path = DATA_DIR / "temple.obj"
+    obj_path = DATA_DIR / "mymodel.obj"
+    if not obj_path.is_file():
+        obj_path = DATA_DIR / "temple.obj"
+    if not obj_path.is_file():
+        obj_path = DATA_DIR / "pusaka_model.obj"
     tex_path = DATA_DIR / "relief.ppm"
     if not (obj_path.is_file() and tex_path.is_file()):
         import make_model
-        make_model.build()
+        make_model.main()
 
     mesh = objio.load_obj(obj_path)
     texture = raster3d.Texture(ppm_io.read_ppm(tex_path))
