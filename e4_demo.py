@@ -65,6 +65,11 @@ def print_step_by_step_derivation():
     print("                = 0.100000")
     print("")
     print("Selisih: |u_naive - u_correct| = |0.5 - 0.1| = 0.400000 (kesalahan 40% dari rentang texture)")
+    print("Catatan Fisika & Grafika:")
+    print("  Karena proyeksi perspektif membagi koordinat dengan w (jarak z dari kamera),")
+    print("  atribut texture u berubah secara hiperbolik (u ~ 1/w) terhadap koordinat layar.")
+    print("  Interpolasi linear tanpa membagi w akan menyebabkan tekstur tampak berkerut")
+    print("  (texture swimming / distortion) di sepanjang garis diagonal quad.")
     print("=" * 65)
     print("")
 
