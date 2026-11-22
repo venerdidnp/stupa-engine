@@ -21,7 +21,14 @@ from transforms import look_at, perspective, project, viewport
 
 
 def run_trace(vertex_idx=0, width=800, height=600, m_matrix=None):
-    obj_path = Path(__file__).resolve().parent / "data" / "temple.obj"
+    base_dir = Path(__file__).resolve().parent / "data"
+    for candidate in ("mymodel.obj", "temple.obj", "pusaka_model.obj"):
+        if (base_dir / candidate).exists():
+            obj_path = base_dir / candidate
+            break
+    else:
+        obj_path = base_dir / "temple.obj"
+
     mesh = objio.load_obj(obj_path)
 
     if vertex_idx < 0 or vertex_idx >= len(mesh.positions):
