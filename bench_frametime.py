@@ -46,6 +46,7 @@ def benchmark_renderer(render_fn, runs=5):
         "median": float(np.median(times)),
         "min": float(np.min(times)),
         "max": float(np.max(times)),
+        "std": float(np.std(times)),
         "runs": times,
     }
 
@@ -54,13 +55,22 @@ def main():
     parser = argparse.ArgumentParser(description="Benchmark raster3d vs raytrace frame time.")
     parser.add_argument("--runs", type=int, default=5, help="Number of benchmark runs (default 5)")
     parser.add_argument("--shadow", action="store_true", help="Enable directional hard shadow")
+    parser.add_argument("--model", default=None, help="Path to custom model OBJ")
     args = parser.parse_args()
 
-    obj_path = DATA_DIR / "temple.obj"
+    if args.model:
+        obj_path = Path(args.model)
+    else:
+        obj_path = DATA_DIR / "mymodel.obj"
+        if not obj_path.is_file():
+            obj_path = DATA_DIR / "temple.obj"
+        if not obj_path.is_file():
+            obj_path = DATA_DIR / "pusaka_model.obj"
+
     tex_path = DATA_DIR / "relief.ppm"
     if not (obj_path.is_file() and tex_path.is_file()):
         import make_model
-        make_model.build()
+        make_model.main()
 
     mesh = objio.load_obj(obj_path)
     texture = ppm_io.read_ppm(tex_path)
