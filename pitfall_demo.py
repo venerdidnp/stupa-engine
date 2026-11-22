@@ -162,10 +162,15 @@ def main(argv=None):
     OUT_DIR = Path(args.out_dir)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     obj_path = Path(args.model)
+    if not obj_path.is_file():
+        for alt in (DATA_DIR / "mymodel.obj", DATA_DIR / "pusaka_model.obj"):
+            if alt.is_file():
+                obj_path = alt
+                break
     tex_path = DATA_DIR / "relief.ppm"
     if not (obj_path.is_file() and tex_path.is_file()):
         import make_model
-        make_model.build()
+        make_model.main()
 
     mesh = objio.load_obj(obj_path)
     texture = ppm_io.read_ppm(tex_path)
