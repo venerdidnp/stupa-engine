@@ -103,9 +103,9 @@ npx serve .
 
 | Item | Status | Date | Environment |
 |---|---|---|---|
-| `python make_model.py` | **180 tris & 312 tris written** | 2026-11-04 | Windows 11, Python 3.11.9, NumPy 2.3.5 |
-| `python tests.py` | **ALL CHECKS PASSED (8 ok)** | 2026-11-04 | Windows 11, Python 3.11.9, NumPy 2.3.5 |
-| `raster3d.py` vs `raytrace.py` | **PSNR 76.5 dB, SSIM 1.000** | 2026-11-04 | 256&times;256 frame |
-| `broken_scene.py --all` | **inside-out (SSIM 0.790), zfight (2852 vs 184 px), stretched (SSIM 0.594)** | 2026-11-04 | Verified with PPM output |
-| `lab1_trace.py`, `e4_demo.py`, `mip_demo.py`, `pitfall_demo.py` | **All run green** | 2026-11-04 | Verified |
-| Clean clone verification | **Automated via verify_clean.ps1** | 2026-11-04 | PowerShell 5.1/7+ |
+| `python make_model.py` | **180 tris & 312 tris written** | 2026-11-22 | Windows 11, Python 3.11.9, NumPy 2.3.5 |
+| `python tests.py` | **ALL CHECKS PASSED (9 ok)** | 2026-11-22 | Windows 11, Python 3.11.9, NumPy 2.3.5 |
+| `raster3d.py` vs `raytrace.py` | **PSNR 76.5 dB, SSIM 1.000** | 2026-11-22 | 256&times;256 frame |
+| `broken_scene.py --all` | **inside-out (SSIM 0.790), zfight (2852 vs 184 px), stretched (SSIM 0.594)** | 2026-11-22 | Verified with PPM output |
+| `lab1_trace.py`, `e4_demo.py`, `mip_demo.py`, `pitfall_demo.py` | **All run green** | 2026-11-22 | Verified |
+| Clean clone verification | **Automated via verify_clean.ps1** | 2026-11-22 | PowerShell 5.1/7+ |
